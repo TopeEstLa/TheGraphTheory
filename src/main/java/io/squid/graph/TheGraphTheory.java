@@ -1,5 +1,7 @@
 package io.squid.graph;
 
+import io.squid.graph.flow.FlowGraph;
+import io.squid.graph.flow.MaxFlow;
 import io.squid.graph.mst.Kruskal;
 import io.squid.graph.mst.Prim;
 
@@ -95,6 +97,19 @@ public class TheGraphTheory {
 
         List<Integer> shortestPath = Dijkstra.getShortestPaths(dijkstraGraph, 0, 5);
         System.out.println("Shortest path from 0 to 5: " + shortestPath);
+
+        FlowGraph flowGraph = new FlowGraph(4);
+        flowGraph.addEdge(0, 1, 3);
+        flowGraph.addEdge(0, 2, 2);
+
+        flowGraph.addEdge(1, 2, 1);
+
+        flowGraph.addEdge(1, 3, 2);
+        flowGraph.addEdge(2, 3, 4);
+
+        double maxFlow = MaxFlow.calculateMaxFlow(flowGraph, 0, 3);
+
+        System.out.println("Max flow from 0 to 3: " + maxFlow);
     }
 
 }

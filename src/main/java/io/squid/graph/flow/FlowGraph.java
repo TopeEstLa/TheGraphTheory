@@ -19,6 +19,11 @@ public class FlowGraph {
         }
     }
 
+    public void addEdge(int source, int target, double capacity) {
+        FlowEdge edge = new FlowEdge(source, target, capacity);
+        this.adjacencyList.get(source).add(edge);
+    }
+
     public List<FlowEdge> getEdges(int vertice) {
         return adjacencyList.get(vertice);
     }
